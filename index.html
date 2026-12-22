@@ -28,6 +28,7 @@ h2{font-size:24px;margin:28px 0 12px;font-weight:900}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .it{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center}
 .em{flex:none;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.em.ft{width:84px;height:84px;background:none;overflow:hidden}.em img{width:100%;height:100%;object-fit:cover;border-radius:16px}
 .it .tx{flex:1;min-width:0}.it b{display:block;font-size:16px}.it p{margin:2px 0 6px;color:var(--mut);font-size:13px}
 .pr{font-weight:900;color:var(--acc2)}.pr s{color:var(--mut);font-weight:400;margin-right:6px;font-size:13px}
 .tag{display:inline-block;font-size:11px;font-weight:800;background:var(--acc);padding:2px 8px;border-radius:99px;margin-bottom:4px}
@@ -48,30 +49,33 @@ input,textarea,select{width:100%;min-height:46px;border-radius:12px;border:1px s
 .seg button.on{background:var(--acc);border-color:var(--acc)}
 .tot{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin:14px 0}
 .nt{font-size:12px;color:var(--mut);margin-top:10px}
+.fest{display:flex;flex-direction:column;gap:2px;background:rgba(0,0,0,.45);border:1px solid var(--acc);border-radius:14px;padding:10px 14px;margin-bottom:18px;text-align:center}.fest b{color:var(--acc2);font-size:17px}.fest span{font-size:14px}
 </style></head><body>
 <header class="hero"><div class="w">
 <div class="top"><div class="logo"><i>🥟</i><span>Pastelzão da Praça</span></div><span class="st" id="st"></span></div>
 <h1>Pastel de 30 cm,<br><em>recheado de verdade.</em></h1>
-<p class="sub">Massa caseira e mais de 40 sabores, do camarão ao doce. Escolha o seu e mande o pedido direto pro nosso WhatsApp.</p>
-<div class="pills"><span>Pastel de 30 cm</span><span>+40 sabores</span><span>Centro de Saquarema</span><span>Retirada e entrega</span></div>
+<p class="sub">Massa caseira e quase 70 sabores, do camarão ao doce. Escolha o seu e mande o pedido direto pro nosso WhatsApp.</p>
+<div class="pills"><span>Pastel de 30 cm</span><span>Quase 70 sabores</span><span>Centro de Saquarema</span><span>Só retirada no balcão</span></div>
 <div class="btns"><a href="#cardapio"><button class="btn">Ver cardápio e pedir</button></a><a id="zap" target="_blank" rel="noopener"><button class="btn wa">Chamar no WhatsApp</button></a></div>
 </div></header>
-<nav class="tabs"><div class="w" id="tabs"></div></nav>
+<nav class="tabs"><div class="w" style="margin-bottom:8px"><input id="busca" placeholder="Buscar sabor (ex.: carne, queijo, camarão...)" style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px"></div><div class="w" id="tabs"></div></nav>
 <main class="w" id="cardapio"></main>
 <section class="w"><div class="info">
 <div class="box"><h3>Horário</h3><div id="hrs"></div></div>
 <div class="box"><h3>Onde estamos</h3><p style="margin:0 0 10px">R. Dr. Luiz Januário, 14 · Centro, Saquarema – RJ</p><a id="map" target="_blank" rel="noopener"><button class="btn ghost">Abrir no mapa</button></a></div>
 </div></section>
-<footer>Pastelzão da Praça · Saquarema – RJ<br>Cardápio de demonstração: itens e preços ilustrativos.</footer>
+<footer>Pastelzão da Praça · Saquarema – RJ<br>Retirada no balcão.</footer>
 <div class="bar" id="bar"><div class="w"><div><b id="bq"></b><br><span id="bt" class="pr"></span></div><button class="btn" id="ver">Ver pedido</button></div></div>
 <div class="ov" id="ov"><div class="sh">
 <h3>Seu pedido</h3><div id="ls"></div>
 <label>Seu nome</label><input id="nm" autocomplete="name" placeholder="Como podemos te chamar?">
-<label>Como quer receber?</label><div class="seg" id="tp"><button data-v="entrega" class="on">Entrega</button><button data-v="retirada">Retirar no local</button></div>
+<div class="seg" id="tp" style="display:none"><button data-v="retirada" class="on">Retirar no local</button></div>
 <div id="ent"><label>Endereço</label><input id="en" placeholder="Rua, número e bairro"><label>Ponto de referência</label><input id="rf" placeholder="Ex.: perto da padaria"></div>
-<label>Pagamento</label><select id="pg"><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option></select>
+<label>Pagamento</label><select id="pg"><option>Pix</option><option>Cartão na retirada</option><option>Dinheiro</option></select>
 <div id="trw" style="display:none"><label>Troco para quanto?</label><input id="tr" inputmode="decimal" placeholder="Ex.: 50"></div>
 <label>Observação</label><textarea id="ob" rows="2" placeholder="Ex.: sem cebola"></textarea>
+<label>Cupom de desconto</label><div style="display:flex;gap:8px"><input id="cp" placeholder="Se tiver, digite aqui" style="text-transform:uppercase"><button class="btn ghost" id="cpb" type="button" style="flex:none">Aplicar</button></div><p class="nt" id="cpm" style="margin-top:6px"></p>
+<div class="ln" id="dsl" style="display:none"><span>Desconto</span><span id="dsv"></span></div>
 <div class="tot"><span>Total</span><span id="tt"></span></div>
 <p class="nt" id="txe"></p>
 <button class="btn wa" id="env" style="width:100%">Enviar pedido pelo WhatsApp</button>
@@ -79,12 +83,12 @@ input,textarea,select{width:100%;min-height:46px;border-radius:12px;border:1px s
 </div></div>
 <script>
 {
-const ZAP="5522998700391",TAXA=0,MAPQ="Pastelzão da Praça, R. Dr. Luiz Januário 14, Saquarema RJ";
+const API="https://script.google.com/macros/s/AKfycbyofqnqSahky3NdzU5xgVwFfl7Zs1YOy5JxmDYyd0ic8KIbkOo4jaWVB_HIXTcDX135/exec",ZAP="5522998700391",TAXA=0,MAPQ="Pastelzão da Praça, R. Dr. Luiz Januário 14, Saquarema RJ";
 const H={"0": ["17:00", "00:00"], "1": null, "2": null, "3": null, "4": ["17:00", "00:00"], "5": ["17:00", "00:00"], "6": ["17:00", "00:00"]};
-const M=[{"c": "Pastéis salgados", "n": "Carne", "d": "Carne moída temperada", "p": 18, "e": "🥟"}, {"c": "Pastéis salgados", "n": "Queijo", "d": "Muçarela derretida", "p": 18, "e": "🧀"}, {"c": "Pastéis salgados", "n": "Carne, ovo e azeitona", "d": "O clássico da casa", "p": 20, "e": "🥟", "tag": "Mais pedido"}, {"c": "Pastéis salgados", "n": "Frango com catupiry", "d": "Frango desfiado e catupiry", "p": 20, "e": "🥟"}, {"c": "Pastéis salgados", "n": "Pizza", "d": "Queijo, presunto, tomate e orégano", "p": 20, "e": "🍕"}, {"c": "Pastéis salgados", "n": "Costela com cream cheese", "d": "Costela desfiada e cream cheese", "p": 24, "e": "🥩"}, {"c": "Pastéis salgados", "n": "Camarão", "d": "Recheado de camarão", "p": 26, "e": "🦐", "tag": "Especial"}, {"c": "Pastéis doces", "n": "Banana com canela", "d": "Banana, açúcar e canela", "p": 18, "e": "🍌"}, {"c": "Pastéis doces", "n": "Chocolate", "d": "Chocolate cremoso", "p": 20, "e": "🍫"}, {"c": "Bebidas", "n": "Caldo de cana", "d": "500 ml", "p": 8, "e": "🥤"}, {"c": "Bebidas", "n": "Refrigerante lata", "d": "350 ml", "p": 6, "e": "🥤"}];
+let M=[{"c": "Pastéis salgados", "n": "Carne", "d": "Carne moída temperada", "p": 18, "e": "🥟"}, {"c": "Pastéis salgados", "n": "Queijo", "d": "Muçarela derretida", "p": 18, "e": "🧀"}, {"c": "Pastéis salgados", "n": "Carne, ovo e azeitona", "d": "O clássico da casa", "p": 20, "e": "🥟", "tag": "Mais pedido"}, {"c": "Pastéis salgados", "n": "Frango com catupiry", "d": "Frango desfiado e catupiry", "p": 20, "e": "🥟"}, {"c": "Pastéis salgados", "n": "Pizza", "d": "Queijo, presunto, tomate e orégano", "p": 20, "e": "🍕"}, {"c": "Pastéis salgados", "n": "Costela com cream cheese", "d": "Costela desfiada e cream cheese", "p": 24, "e": "🥩"}, {"c": "Pastéis salgados", "n": "Camarão", "d": "Recheado de camarão", "p": 26, "e": "🦐", "tag": "Especial"}, {"c": "Pastéis doces", "n": "Banana com canela", "d": "Banana, açúcar e canela", "p": 18, "e": "🍌"}, {"c": "Pastéis doces", "n": "Chocolate", "d": "Chocolate cremoso", "p": 20, "e": "🍫"}, {"c": "Bebidas", "n": "Caldo de cana", "d": "500 ml", "p": 8, "e": "🥤"}, {"c": "Bebidas", "n": "Refrigerante lata", "d": "350 ml", "p": 6, "e": "🥤"}];
 const $=i=>document.getElementById(i),brl=v=>"R$ "+v.toFixed(2).replace(".",",");
 const W=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
-const cart={};let tipo="entrega";
+const cart={};let tipo="retirada";
 const WA="https:"+"\/\/wa.me/";
 $("zap").href=WA+ZAP;
 $("map").href="https:"+"\/\/www.google.com/maps/search/?api=1&query="+encodeURIComponent(MAPQ);
@@ -94,9 +98,10 @@ function aberto(){const d=new Date(),wd=d.getDay(),m=d.getHours()*60+d.getMinute
  if(!h)return false;const a=mn(h[0]),b=mn(h[1]);return b<a?m>=a:m>=a&&m<b}
 const ab=aberto();$("st").textContent=ab?"● Aberto agora":"● Fechado agora";$("st").className="st "+(ab?"on":"off");
 $("hrs").innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="hr ${i===new Date().getDay()?"hj":""}"><span>${W[i]}</span><span>${H[i]?H[i][0]+" – "+H[i][1]:"Fechado"}</span></div>`).join("");
-const cats=[...new Set(M.map(x=>x.c))];
-$("tabs").innerHTML=cats.map((c,i)=>`<a href="#c${i}" class="${i?"":"on"}">${c}</a>`).join("");
-function render(){$("cardapio").innerHTML=cats.map((c,i)=>`<h2 id="c${i}">${c}</h2><div class="grid">`+M.map((x,j)=>x.c!==c?"":`<div class="it"><div class="em">${x.e}</div><div class="tx">${x.tag?`<span class="tag">${x.tag}</span>`:""}<b>${x.n}</b><p>${x.d}</p><span class="pr">${x.de?`<s>${brl(x.de)}</s>`:""}${brl(x.p)}</span></div><div class="q">${cart[j]?`<button class="m" data-m="${j}">−</button><span>${cart[j]}</span>`:""}<button data-a="${j}">+</button></div></div>`).join("")+`</div>`).join("");bar()}
+let cats=[];function tabs(){cats=[...new Set(M.map(x=>x.c))];$("tabs").innerHTML=cats.map((c,i)=>`<a href="#c${i}" class="${i?"":"on"}">${c}</a>`).join("")}tabs();
+const nz=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();let Q="";
+function render(){$("cardapio").innerHTML=cats.map((c,i)=>{const ok=M.some(x=>x.c===c&&(!Q||nz(x.n+" "+x.d).includes(Q)));return !ok?"":`<h2 id="c${i}">${c}</h2><div class="grid">`+M.map((x,j)=>x.c!==c||(Q&&!nz(x.n+" "+x.d).includes(Q))?"":`<div class="it"><div class="em${x.f?" ft":""}">${x.f?`<img src="${x.f}" alt="${x.n}" loading="lazy">`:x.e}</div><div class="tx">${x.tag?`<span class="tag">${x.tag}</span>`:""}<b>${x.n}</b><p>${x.d}</p><span class="pr">${x.de?`<s>${brl(x.de)}</s>`:""}${brl(x.p)}</span></div><div class="q">${cart[j]?`<button class="m" data-m="${j}">−</button><span>${cart[j]}</span>`:""}<button data-a="${j}">+</button></div></div>`).join("")+`</div>`}).join("")||`<p style="padding:20px 0;color:var(--mut)">Nenhum item encontrado.</p>`;bar()}
+$("busca").addEventListener("input",e=>{Q=nz(e.target.value.trim());render()});
 function tot(){let q=0,s=0;for(const j in cart){q+=cart[j];s+=cart[j]*M[j].p}return{q,s}}
 function bar(){const t=tot();$("bar").style.display=t.q?"block":"none";$("bq").textContent=t.q+(t.q>1?" itens":" item");$("bt").textContent=brl(t.s)}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
@@ -105,21 +110,32 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(b.dataset.v){tipo=b.dataset.v;for(const x of $("tp").children)x.classList.toggle("on",x===b);sheet()}});
 $("tabs").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;for(const x of $("tabs").children)x.classList.toggle("on",x===a)});
 function sheet(){const t=tot();$("ls").innerHTML=Object.keys(cart).map(j=>`<div class="ln"><span>${cart[j]}x ${M[j].n}</span><span>${brl(cart[j]*M[j].p)} <button class="m" data-m="${j}" style="border:0;background:none;color:var(--mut);cursor:pointer">✕</button></span></div>`).join("")||"<p>Seu carrinho está vazio.</p>";
- const tx=tipo==="entrega"?TAXA:0;$("ent").style.display=tipo==="entrega"?"block":"none";$("tt").textContent=brl(t.s+tx);
+ const tx=tipo==="entrega"?TAXA:0;$("ent").style.display=tipo==="entrega"?"block":"none";const dsc=desconto(t.s);$("dsl").style.display=dsc?"flex":"none";$("dsv").textContent="− "+brl(dsc);$("tt").textContent=brl(t.s+tx-dsc);
  $("txe").textContent=tipo==="entrega"?(TAXA?"Inclui taxa de entrega de "+brl(TAXA)+".":"Taxa de entrega combinada pelo WhatsApp."):"Retirada no local, sem taxa.";
  $("ov").style.display="flex"}
 $("ver").onclick=sheet;$("fc").onclick=()=>$("ov").style.display="none";
 $("ov").addEventListener("click",e=>{if(e.target===$("ov"))$("ov").style.display="none"});
 $("pg").onchange=()=>$("trw").style.display=$("pg").value==="Dinheiro"?"block":"none";
-$("env").onclick=()=>{const t=tot();if(!t.q)return;const nm=$("nm").value.trim();if(!nm){$("nm").focus();$("nm").placeholder="Digite seu nome";return}
- if(tipo==="entrega"&&!$("en").value.trim()){$("en").focus();$("en").placeholder="Digite o endereço de entrega";return}
- const tx=tipo==="entrega"?TAXA:0;
- const L=["*Novo pedido pelo site*",""];for(const j in cart)L.push(cart[j]+"x "+M[j].n+" — "+brl(cart[j]*M[j].p));
- L.push("");if(tx)L.push("Entrega: "+brl(tx));L.push("*Total: "+brl(t.s+tx)+"*","");
- L.push("Nome: "+nm);L.push(tipo==="entrega"?"Entregar em: "+$("en").value.trim()+($("rf").value.trim()?" ("+$("rf").value.trim()+")":""):"Vou retirar no local");
+$("env").onclick=async()=>{const t=tot();if(!t.q)return;const nm=$("nm").value.trim();if(!nm){$("nm").focus();$("nm").placeholder="Digite seu nome";return}
+ const b=$("env");if(b.disabled)return;b.disabled=true;b.textContent="Enviando...";
+ let r=null;try{r=await api({a:"pedido",nome:nm,itens:Object.keys(cart).map(j=>({n:M[j].n,q:cart[j]})),cupom:CUP?CUP.codigo:"",pagamento:$("pg").value,obs:$("ob").value.trim()})}catch(e){}
+ if(r&&!r.ok&&/indispon/i.test(r.erro||"")){alert(r.erro+". Atualize a página.");b.disabled=false;b.textContent="Enviar pedido pelo WhatsApp";return}
+ const dsc=r&&r.ok?r.desconto:desconto(t.s),total=r&&r.ok?r.total:t.s-dsc;
+ const L=["*Novo pedido pelo site*"+(r&&r.ok?" (nº "+r.id+")":""),""];for(const j in cart)L.push(cart[j]+"x "+M[j].n+" — "+brl(cart[j]*M[j].p));
+ L.push("");if(dsc)L.push("Cupom "+CUP.codigo+": − "+brl(dsc));L.push("*Total: "+brl(total)+"*","");
+ L.push("Nome: "+nm);L.push("Vou retirar no local");
  L.push("Pagamento: "+$("pg").value+($("pg").value==="Dinheiro"&&$("tr").value?" (troco para R$ "+$("tr").value+")":""));
  if($("ob").value.trim())L.push("Obs.: "+$("ob").value.trim());
- open(WA+ZAP+"?text="+encodeURIComponent(L.join("\n")),"_blank")};
+ b.disabled=false;b.textContent="Enviar pedido pelo WhatsApp";
+ location.href=WA+ZAP+"?text="+encodeURIComponent(L.join("\n"))};
+let CUP=null;function desconto(s){if(!CUP)return 0;if(CUP.min&&s<CUP.min)return 0;return Math.min(s,CUP.pct?Math.round(s*CUP.v)/100:CUP.v)}
+async function api(o){const c=new AbortController();setTimeout(()=>c.abort(),6000);const r=await fetch(API,{method:"POST",body:JSON.stringify(o),signal:c.signal});return r.json()}
+$("cpb").onclick=async()=>{const cod=$("cp").value.trim();if(!cod){CUP=null;$("cpm").textContent="";sheet();return}
+ $("cpm").textContent="Verificando...";let r;try{r=await api({a:"cupom",codigo:cod,subtotal:tot().s})}catch(e){$("cpm").textContent="Não foi possível verificar agora.";return}
+ if(!r.ok){CUP=null;$("cpm").textContent=r.erro;sheet();return}
+ CUP={codigo:r.codigo,pct:r.pct,v:r.valor,min:r.minimo||0};$("cpm").textContent="Cupom "+r.codigo+" aplicado: "+r.texto+".";sheet()};
+(async()=>{try{const c=new AbortController();setTimeout(()=>c.abort(),6000);const r=await (await fetch(API+"?a=menu",{signal:c.signal})).json();
+ if(r.ok&&r.menu&&r.menu.length){M=r.menu;for(const k in cart)delete cart[k];tabs();render()}}catch(e){}})();
 render();
 }
 </script></body></html>
