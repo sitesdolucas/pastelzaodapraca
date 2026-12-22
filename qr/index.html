@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR Code — Pastelzão da Praça</title><meta name="robots" content="noindex">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6efe4;color:#2b1c1a}
+.pg{max-width:420px;margin:20px auto;background:#fff;border-radius:22px;padding:28px 22px;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+h1{margin:0 0 4px;font-size:28px;color:#b5651d}p{margin:6px 0}
+#qr{display:inline-block;padding:14px;background:#fff;border:4px solid #d9822b;border-radius:18px;margin:16px 0}
+#qr img,#qr canvas{display:block;width:240px!important;height:240px!important}
+.u{font-weight:700;word-break:break-all;color:#b5651d}
+.bt{margin:16px auto;display:block;padding:12px 22px;border:0;border-radius:12px;background:#d9822b;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+@media print{body{background:#fff}.pg{box-shadow:none;margin:0 auto}.bt{display:none}}
+</style></head><body>
+<div class="pg">
+<h1>🥟 Pastelzão da Praça</h1>
+<p><b>Peça seu pastel pelo celular!</b></p>
+<div id="qr"></div>
+<p>Aponte a câmera do celular para o código,<br>escolha os sabores e envie pelo WhatsApp.</p>
+<p class="u">sitesdolucas.github.io/pastelzaodapraca</p>
+<button class="bt" onclick="print()">Imprimir</button>
+</div>
+<script>new QRCode(document.getElementById("qr"),{text:"https://sitesdolucas.github.io/pastelzaodapraca/",width:480,height:480,colorDark:"#2b1c1a",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});</script>
+</body></html>
